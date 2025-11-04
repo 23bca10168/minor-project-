@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI Resume Builder</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Inter:wght@300;400;600;700&family=Times+New+Roman&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>AI Resume Builder 💼</h1>
+  <p>Create professional resumes with style, instantly.</p>
+  <div>
+    <button class="start" onclick="openModal('login')">🚀 Start Building</button>
+    <button class="login" onclick="openModal('login')">Login</button>
+  </div>
+</div>
+
+<!-- LOGIN / REGISTER MODAL -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal" id="authBox">
+    <span class="close-btn" onclick="closeModal()">&times;</span>
+    <div class="form-group" id="loginForm">
+      <h2>Login</h2>
+      <input type="email" id="loginEmail" placeholder="Email">
+      <input type="password" id="loginPassword" placeholder="Password">
+      <button onclick="loginUser()">Login</button>
+      <p><a onclick="switchForm('register')">Create Account</a> | <a onclick="switchForm('forgot')">Forgot?</a></p>
+    </div>
+    <div class="form-group" id="registerForm" style="display:none;">
+      <h2>Register</h2>
+      <input type="text" id="regName" placeholder="Full Name">
+      <input type="email" id="regEmail" placeholder="Email">
+      <input type="password" id="regPass" placeholder="Password">
+      <button onclick="registerUser()">Register</button>
+      <p><a onclick="switchForm('login')">Already have an account? Login</a></p>
+    </div>
+    <div class="form-group" id="forgotForm" style="display:none;">
+      <h2>Reset Password</h2>
+      <input type="email" id="forgotEmail" placeholder="Enter your email">
+      <button onclick="resetPassword()">Send Reset Link</button>
+      <p><a onclick="switchForm('login')">Back to Login</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- BUILDER -->
+<div class="page-wrapper" id="builder">
+  <header class="top">
+    <h2>✨ AI Resume Studio</h2>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+      <select id="templateSelect" onchange="changeTemplate()">
+        <option value="modern" selected>Modern</option>
+        <option value="classic">Classic</option>
+        <option value="minimal">Minimal</option>
+      </select>
+      <button class="btn2" onclick="downloadPDF()">⬇️ PDF</button>
+      <button class="btn2" onclick="logoutUser()">Logout</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <button onclick="openSec('profile')" class="active">👤 Profile</button>
+      <button onclick="openSec('edu')">🎓 Education</button>
+      <button onclick="openSec('exp')">💼 Experience</button>
+      <button onclick="openSec('skills')">🧠 Skills</button>
+      <button onclick="openSec('proj')">📂 Projects</button>
+    </aside>
+
+    <div class="card" id="formArea">
+      <div class="sec" id="profile">
+        <h3>Profile</h3>
+        <input id="name" placeholder="Full Name">
+        <input id="title" placeholder="Job Title">
+        <input id="emailIn" placeholder="Email">
+        <input id="phone" placeholder="Phone">
+        <input id="linkedin" placeholder="LinkedIn URL">
+        <input id="github" placeholder="GitHub URL">
+        <label>Upload Profile Image:</label>
+        <input type="file" id="imgUpload" accept="image/*">
+        <textarea id="summary" placeholder="Profile Summary"></textarea>
+        <button class="btn2" onclick="aiFill()">✨ AI Fill</button>
+      </div>
+      <div class="sec" id="edu" style="display:none"><h3>Education</h3><textarea id="education" placeholder="Degree, Institute, Year"></textarea></div>
+      <div class="sec" id="exp" style="display:none"><h3>Experience</h3><textarea id="experience" placeholder="Company — Role — Year — Work"></textarea></div>
+      <div class="sec" id="skills" style="display:none"><h3>Skills</h3><input id="skillList" placeholder="HTML, CSS, JS, React"></div>
+      <div class="sec" id="proj" style="display:none"><h3>Projects</h3><textarea id="projects" placeholder="Project — Description"></textarea></div>
+    </div>
+
+    <aside class="preview modern" id="resumePreview">
+      <div class="resume-header">
+        <img id="pvImg" src="https://via.placeholder.com/100">
+        <h2 id="pvName">Your Name</h2>
+        <p id="pvTitle">Your Title</p>
+      </div>
+      <div class="resume-body">
+        <p id="pvSummary">Short professional summary goes here...</p>
+        <h3>Contact</h3><p id="pvEmail"></p><p id="pvPhone"></p><p id="pvLinks"></p>
+        <h3>Education</h3><p id="pvEdu"></p>
+        <h3>Experience</h3><p id="pvExp"></p>
+        <h3>Skills</h3><p id="pvSkills"></p>
+        <h3>Projects</h3><p id="pvProj"></p>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
